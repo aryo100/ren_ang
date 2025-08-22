@@ -5,6 +5,7 @@ import 'package:ren_ang/features/home/presentation/widget/icon_primary.dart';
 import 'package:ren_ang/general/widget/section/section_secondary_widget.dart';
 import 'package:ren_ang/general/assets/img/image_general.dart';
 import 'package:ren_ang/general/color.dart';
+import 'package:ren_ang/features/promo/presentation/widget/promo_section_widget.dart';
 
 import 'widget/header_home_widget.dart';
 
@@ -91,7 +92,7 @@ class HomeScreen extends StatelessWidget {
               ContentSectionPrimaryWidget(
                 content: const Text(
                     'Jl. Pondok Vabe 5 No. 9, Pamulang, Tangerang Selatan, Banten',
-                    style:
+                    style:                                
                         TextStyle(fontSize: 16, color: ColorPallete.primary)),
                 action: const Icon(Icons.search_rounded,
                     size: 36, color: ColorPallete.primary),
@@ -99,8 +100,11 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
           ),
+          
+          // Promo Section
+          const PromoSectionWidget(),
         ],
       ),
     );
-  }
+  } 
 }

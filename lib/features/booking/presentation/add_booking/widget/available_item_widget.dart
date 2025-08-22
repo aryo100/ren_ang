@@ -20,7 +20,7 @@ class AvailableItemWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 8),
         decoration: isSelected
             ? BoxDecoration(
-                color: ColorPallete.background,
+                color: Colors.black12,
                 borderRadius: BorderRadius.circular(50))
             : null,
         child: Text(
@@ -28,7 +28,6 @@ class AvailableItemWidget extends StatelessWidget {
           style: TextStyle(
             fontSize: 16,
             fontWeight: isSelected ? FontWeight.bold : null,
-            color: ColorPallete.primary,
           ),
         ),
       ),

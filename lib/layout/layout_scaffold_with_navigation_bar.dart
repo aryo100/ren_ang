@@ -15,18 +15,17 @@ class LayoutScaffoldWithNavigationBar extends StatelessWidget {
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: Container(
-        decoration: BoxDecoration(boxShadow: [
+        decoration: const BoxDecoration(boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black12,
             spreadRadius: 1,
             blurRadius: 10,
-            offset: const Offset(0, 3),
+            offset: Offset(0, 3),
           ),
         ]),
         child: BottomNavigationBar(
           currentIndex: navigationShell.currentIndex,
           onTap: navigationShell.goBranch,
-          backgroundColor: Colors.white,
           showSelectedLabels: false,
           showUnselectedLabels: false,
           items: menus

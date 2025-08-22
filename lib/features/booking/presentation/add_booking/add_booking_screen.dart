@@ -20,9 +20,17 @@ class _AddBookingScreenState extends State<AddBookingScreen> {
   late num selectedTime = -1;
 
   @override
+  void initState() {
+    super.initState();
+    currentDate = DateTime.now();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(
@@ -44,13 +52,14 @@ class _AddBookingScreenState extends State<AddBookingScreen> {
               ),
               const SizedBox(height: 24),
               TableCalendar(
+                key: calendarKey,
                 focusedDay: currentDate,
                 currentDay: currentDate,
                 firstDay: DateTime.now(),
-                lastDay: currentDate.add(const Duration(days: 360)),
+                lastDay: DateTime.now().add(const Duration(days: 360)),
                 onDaySelected: (selectedDay, focusedDay) {
                   setState(() {
-                    currentDate = focusedDay;
+                    currentDate = selectedDay;
                   });
                 },
                 weekNumbersVisible: false,
@@ -59,14 +68,24 @@ class _AddBookingScreenState extends State<AddBookingScreen> {
                   CalendarFormat.month: 'Month',
                 },
                 calendarStyle: const CalendarStyle(
-                  defaultDecoration: BoxDecoration(
-                    color: Colors.white,
-                  ),
                   todayDecoration: BoxDecoration(
-                    color: ColorPallete.background,
-                    borderRadius: BorderRadius.all(Radius.circular(50))
+                    color: Colors.black12,
+                    shape: BoxShape.circle,
                   ),
-                  todayTextStyle: TextStyle(color: ColorPallete.primary, fontWeight: FontWeight.bold),
+                  todayTextStyle: TextStyle(fontWeight: FontWeight.bold),
+                  selectedDecoration: BoxDecoration(
+                    color: ColorPallete.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  selectedTextStyle: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  weekendTextStyle: TextStyle(color: Colors.red),
+                ),
+                headerStyle: const HeaderStyle(
+                  formatButtonVisible: false,
+                  titleCentered: true,
                 ),
               ),
               const SizedBox(
@@ -81,9 +100,9 @@ class _AddBookingScreenState extends State<AddBookingScreen> {
                       const Text(
                         'Morning',
                         style: TextStyle(
-                          fontSize: 24,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: ColorPallete.accent,
+                          // color: ColorPallete.accent,
                         ),
                       ),
                       ...(availableTime
@@ -105,9 +124,9 @@ class _AddBookingScreenState extends State<AddBookingScreen> {
                       const Text(
                         'Afternoon',
                         style: TextStyle(
-                          fontSize: 24,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: ColorPallete.accent,
+                          // color: ColorPallete.accent,
                         ),
                       ),
                       ...(availableTime

@@ -9,4 +9,6 @@ class Paths {
   static const String changeProfile = "/chnage-profile";
   static const String pin = "/pin";
   static const String changePin = "/chnage-pin";
+  static const String promoList = "/promos";
+  static const String promoDetail = "/promo";
 }
